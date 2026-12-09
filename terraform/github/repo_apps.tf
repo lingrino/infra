@@ -1,6 +1,6 @@
 resource "github_repository" "apps" {
   name         = "apps"
-  description  = "small private mac apps, one folder each"
+  description  = "apps"
   homepage_url = "https://seanlingren.com"
 
   visibility = "private"
@@ -18,7 +18,6 @@ resource "github_repository" "apps" {
   delete_branch_on_merge = true
 }
 
-# Stays private, so every action is allowed (like job); the selected list is for public repos.
 resource "github_actions_repository_permissions" "apps" {
   repository      = github_repository.apps.name
   allowed_actions = "all"

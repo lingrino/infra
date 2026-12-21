@@ -49,11 +49,10 @@ resource "github_actions_secret" "glen_goreleaser" {
 #################################
 ### Mac apps                  ###
 #################################
-# Mac apps released as signed, notarized casks in lingrino/homebrew-tap (fred's release
-# workflow is the template). Each one gets the Developer ID + notarization secrets and
-# the tap token: add a repo here when it starts releasing.
+# Only lingrino/apps signs and notarizes Mac apps and publishes their Homebrew casks.
+# New apps in that repository share the same release credentials.
 locals {
-  mac_app_repos = ["fred", "peep", "autotouch", "remotetv", "apps"]
+  mac_app_repos = ["apps"]
 
   apple_developer_secret_names = [
     "APPLE_CERT_P12_BASE64",
@@ -65,9 +64,8 @@ locals {
 }
 
 # The team's Developer ID Application certificate and App Store Connect API key (JSON),
-# shared by every Mac app. Set by scripts/store-release-secrets.sh in fred (the template
-# the other apps copy), which checks it before storing; repos get a new value on the next
-# apply.
+# shared by every Mac app. Run scripts/store-release-secrets.sh in lingrino/apps
+# to verify and store updated credentials. The next apply updates GitHub.
 resource "aws_secretsmanager_secret" "github_keys_apple_developer" {
   name = "github/keys/apple-developer"
 
